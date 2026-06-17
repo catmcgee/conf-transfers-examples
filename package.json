@@ -2,7 +2,7 @@
     "name": "conf-transfers-examples",
     "private": true,
     "version": "0.0.1",
-    "description": "Helius Privacy JS example for Token-2022 confidential transfer with fee",
+    "description": "End-to-end JS example for Token-2022 confidential transfer with fee",
     "type": "module",
     "scripts": {
         "validator:start": "solana-test-validator -r --bpf-program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb ${TOKEN_2022_SO:-../token-2022/target/deploy/spl_token_2022.so} --bpf-program recr1L3PCGKLbckBqMNcJhuuyU1zgo8nBhfLVsJNwr5 ${RECORD_SO:-../record/target/deploy/spl_record.so}",

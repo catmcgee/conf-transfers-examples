@@ -1,6 +1,6 @@
-# Helius Privacy confidential transfer-with-fee example
+# Confidential transfer-with-fee example
 
-End-to-end JavaScript example for the Helius Privacy browser flow, exercising the Token-2022 confidential-transfer-with-fee helper from a local [`catmcgee/token-2022`](https://github.com/catmcgee/token-2022) checkout.
+End-to-end JavaScript example exercising the Token-2022 confidential-transfer-with-fee helper from a local [`catmcgee/token-2022`](https://github.com/catmcgee/token-2022) checkout.
 
 The example walks through the full happy path:
 
