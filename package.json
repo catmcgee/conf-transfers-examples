@@ -2,17 +2,17 @@
     "name": "conf-transfers-examples",
     "private": true,
     "version": "0.0.1",
-    "description": "End-to-end JS example for Token-2022 confidential transfers",
+    "description": "Helius Privacy JS example for Token-2022 confidential transfer with fee",
     "type": "module",
     "scripts": {
-        "validator:start": "solana-test-validator -r --bpf-program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb $TOKEN_2022_SO --bpf-program ZkE1Gama1Proof11111111111111111111111111111 $ZK_ELGAMAL_PROOF_SO",
+        "validator:start": "solana-test-validator -r --bpf-program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb ${TOKEN_2022_SO:-../token-2022/target/deploy/spl_token_2022.so} --bpf-program recr1L3PCGKLbckBqMNcJhuuyU1zgo8nBhfLVsJNwr5 ${RECORD_SO:-../record/target/deploy/spl_record.so}",
         "example": "tsx src/index.ts"
     },
     "dependencies": {
         "@solana-program/system": "^0.12.0",
         "@solana-program/token-2022": "file:../token-2022/clients/js",
         "@solana/kit": "^6.8.0",
-        "@solana/zk-sdk": "^0.4.2"
+        "@solana/zk-sdk": "link:../zk-elgamal-proof/zk-sdk-wasm-js"
     },
     "devDependencies": {
         "@types/node": "^25",

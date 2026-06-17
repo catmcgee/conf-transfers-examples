@@ -13,13 +13,13 @@ importers:
         version: 0.12.0(@solana/kit@6.8.0(typescript@5.9.3))
       '@solana-program/token-2022':
         specifier: file:../token-2022/clients/js
-        version: file:../token-2022/clients/js(@solana/kit@6.8.0(typescript@5.9.3))(@solana/sysvars@6.8.0(typescript@5.9.3))
+        version: file:../token-2022/clients/js(@solana/kit@6.8.0(typescript@5.9.3))(@solana/sysvars@6.8.0(typescript@5.9.3))(@solana/zk-sdk@zk-elgamal-proof+zk-sdk-wasm-js)
       '@solana/kit':
         specifier: ^6.8.0
         version: 6.8.0(typescript@5.9.3)
       '@solana/zk-sdk':
-        specifier: ^0.4.2
-        version: 0.4.2
+        specifier: link:../zk-elgamal-proof/zk-sdk-wasm-js
+        version: link:../zk-elgamal-proof/zk-sdk-wasm-js
     devDependencies:
       '@types/node':
         specifier: ^25
@@ -197,6 +197,11 @@ packages:
     resolution: {integrity: sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==}
     engines: {node: ^14.21.3 || >=16}
 
+  '@solana-program/record@0.1.0':
+    resolution: {integrity: sha512-g7Ub3wYnzU9+Q/srLxhxMMfiDpt2lKjkG2XPGoXHToM7eOhGWY7fKfMaK8rv1mhpzoKEJwAC+HuK6pcnHVIciQ==}
+    peerDependencies:
+      '@solana/kit': ^5.0
+
   '@solana-program/system@0.12.0':
     resolution: {integrity: sha512-ZnAAWeGVMWNtJhw3GdifI2HnhZ0A0H0qs8tBkcFvxp/8wIavvO+GOM4Jd0N22u2+Lni2zcwvcrxrsxj6Mjphng==}
     peerDependencies:
@@ -204,9 +209,19 @@ packages:
 
   '@solana-program/token-2022@file:../token-2022/clients/js':
     resolution: {directory: ../token-2022/clients/js, type: directory}
+    engines: {node: '>=24.0.0'}
     peerDependencies:
-      '@solana/kit': ^6.0.0
+      '@solana/kit': ^6.4.0
       '@solana/sysvars': ^5.0
+      '@solana/zk-sdk': ^0.4.2
+    peerDependenciesMeta:
+      '@solana/zk-sdk':
+        optional: true
+
+  '@solana-program/zk-elgamal-proof@0.1.0':
+    resolution: {integrity: sha512-MKyeapz8P7SqkkC7h53ARFLoanb59ylVzokSMyINDH7hxY3JyiZs92/VfPa/qedhLAEHLd8jcc8sQ3pr3GyXtw==}
+    peerDependencies:
+      '@solana/kit': ^5.0
 
   '@solana/accounts@6.8.0':
     resolution: {integrity: sha512-rXjFYVopaEw1H2PTBQbRjKr+0i4EFuBEhRT5E0dI4cMaabSb4KKypC2gaf47+6cjU3hMlM1AcsyIs72/MqAVBw==}
@@ -581,9 +596,6 @@ packages:
       typescript:
         optional: true
 
-  '@solana/zk-sdk@0.4.2':
-    resolution: {integrity: sha512-lTc3lvg2b14oP7XURa6jmI2m7CLyJR5otf6TVdzw+xo/A9aYvXEQxCqaK7qpfu2JYuzNxRGqP3RnjAvdOSOEUQ==}
-
   '@types/node@25.6.0':
     resolution: {integrity: sha512-+qIYRKdNYJwY3vRCZMdJbPLJAtGjQBudzZzdzwQYkEPQd+PJGixUL5QfvCLDaULoLv+RhT3LDkwEfKaAkgSmNQ==}
 
@@ -725,16 +737,28 @@ snapshots:
 
   '@noble/hashes@1.8.0': {}
 
+  '@solana-program/record@0.1.0(@solana/kit@6.8.0(typescript@5.9.3))':
+    dependencies:
+      '@solana/kit': 6.8.0(typescript@5.9.3)
+
   '@solana-program/system@0.12.0(@solana/kit@6.8.0(typescript@5.9.3))':
     dependencies:
       '@solana/kit': 6.8.0(typescript@5.9.3)
 
-  '@solana-program/token-2022@file:../token-2022/clients/js(@solana/kit@6.8.0(typescript@5.9.3))(@solana/sysvars@6.8.0(typescript@5.9.3))':
+  '@solana-program/token-2022@file:../token-2022/clients/js(@solana/kit@6.8.0(typescript@5.9.3))(@solana/sysvars@6.8.0(typescript@5.9.3))(@solana/zk-sdk@zk-elgamal-proof+zk-sdk-wasm-js)':
     dependencies:
       '@noble/curves': 1.9.7
-      '@solana-program/system': 0.12.0(@solana/kit@6.8.0(typescript@5.9.3))
+      '@solana-program/record': 0.1.0(@solana/kit@6.8.0(typescript@5.9.3))
+      '@solana-program/zk-elgamal-proof': 0.1.0(@solana/kit@6.8.0(typescript@5.9.3))
       '@solana/kit': 6.8.0(typescript@5.9.3)
       '@solana/sysvars': 6.8.0(typescript@5.9.3)
+    optionalDependencies:
+      '@solana/zk-sdk': link:../zk-elgamal-proof/zk-sdk-wasm-js
+
+  '@solana-program/zk-elgamal-proof@0.1.0(@solana/kit@6.8.0(typescript@5.9.3))':
+    dependencies:
+      '@solana-program/system': 0.12.0(@solana/kit@6.8.0(typescript@5.9.3))
+      '@solana/kit': 6.8.0(typescript@5.9.3)
 
   '@solana/accounts@6.8.0(typescript@5.9.3)':
     dependencies:
@@ -1195,8 +1219,6 @@ snapshots:
       typescript: 5.9.3
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
-
-  '@solana/zk-sdk@0.4.2': {}
 
   '@types/node@25.6.0':
     dependencies:
